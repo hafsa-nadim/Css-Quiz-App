@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSS Quiz App</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOGIN SCREEN -->
+<div id="loginScreen" class="screen active">
+  <div class="card">
+    <h2>Login / Signup</h2>
+    <input id="username" placeholder="Enter username">
+    <button onclick="login()">Start Quiz</button>
+  </div>
+</div>
+
+<!-- MODULE SCREEN -->
+<div id="moduleScreen" class="screen">
+  <div class="card">
+    <h2>Select Module</h2>
+    <div class="score-board">
+      Easy: <span id="easyScore">0</span> |
+      Medium: <span id="mediumScore">0</span> |
+      Hard: <span id="hardScore">0</span>
+    </div>
+    <div class="modules">
+      <button onclick="startQuiz('easy')">Easy</button>
+      <button onclick="startQuiz('medium')">Medium</button>
+      <button onclick="startQuiz('hard')">Hard</button>
+    </div>
+  </div>
+</div>
+
+<!-- QUIZ SCREEN -->
+<div id="quizScreen" class="screen">
+  <div class="card">
+    <div class="quiz-header">
+      <h2 id="quizModule"></h2>
+      <div class="timer">⏱ <span id="time">30:00</span></div>
+    </div>
+    <div id="quizBox"></div>
+  </div>
+</div>
+
+<!-- SCORE SCREEN -->
+<div id="scoreScreen" class="screen">
+  <div class="card">
+    <h2>Quiz Completed!</h2>
+    <p>Your Score: <span id="finalScore"></span></p>
+    <button onclick="showAnswers()">Show Answers</button>
+    <button onclick="backToModules()">Back to Modules</button>
+  </div>
+</div>
+
+<!-- ANSWER SCREEN -->
+<div id="answerScreen" class="screen">
+  <div class="card">
+    <h2>Correct Answers</h2>
+    <ul id="answerList"></ul>
+    <button onclick="backToModules()">Back to Modules</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
